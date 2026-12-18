@@ -1,4 +1,4 @@
-#include "zxing_scanner.hpp"
+#include "qr_scanner.hpp"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -8,45 +8,45 @@
 
 using namespace godot;
 
-void ZXingScanner::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("set_format_filter", "formats"), &ZXingScanner::set_format_filter);
-    ClassDB::bind_method(D_METHOD("get_format_filter"), &ZXingScanner::get_format_filter);
+void StarlingQRScanner::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("set_format_filter", "formats"), &StarlingQRScanner::set_format_filter);
+    ClassDB::bind_method(D_METHOD("get_format_filter"), &StarlingQRScanner::get_format_filter);
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "format_filter"), "set_format_filter", "get_format_filter");
 
-    ClassDB::bind_method(D_METHOD("set_try_harder", "enabled"), &ZXingScanner::set_try_harder);
-    ClassDB::bind_method(D_METHOD("get_try_harder"), &ZXingScanner::get_try_harder);
+    ClassDB::bind_method(D_METHOD("set_try_harder", "enabled"), &StarlingQRScanner::set_try_harder);
+    ClassDB::bind_method(D_METHOD("get_try_harder"), &StarlingQRScanner::get_try_harder);
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "try_harder"), "set_try_harder", "get_try_harder");
 
-    ClassDB::bind_method(D_METHOD("set_try_rotate", "enabled"), &ZXingScanner::set_try_rotate);
-    ClassDB::bind_method(D_METHOD("get_try_rotate"), &ZXingScanner::get_try_rotate);
+    ClassDB::bind_method(D_METHOD("set_try_rotate", "enabled"), &StarlingQRScanner::set_try_rotate);
+    ClassDB::bind_method(D_METHOD("get_try_rotate"), &StarlingQRScanner::get_try_rotate);
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "try_rotate"), "set_try_rotate", "get_try_rotate");
 
-    ClassDB::bind_method(D_METHOD("set_try_invert", "enabled"), &ZXingScanner::set_try_invert);
-    ClassDB::bind_method(D_METHOD("get_try_invert"), &ZXingScanner::get_try_invert);
+    ClassDB::bind_method(D_METHOD("set_try_invert", "enabled"), &StarlingQRScanner::set_try_invert);
+    ClassDB::bind_method(D_METHOD("get_try_invert"), &StarlingQRScanner::get_try_invert);
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "try_invert"), "set_try_invert", "get_try_invert");
 
-    ClassDB::bind_method(D_METHOD("set_pure_barcode", "enabled"), &ZXingScanner::set_pure_barcode);
-    ClassDB::bind_method(D_METHOD("get_pure_barcode"), &ZXingScanner::get_pure_barcode);
+    ClassDB::bind_method(D_METHOD("set_pure_barcode", "enabled"), &StarlingQRScanner::set_pure_barcode);
+    ClassDB::bind_method(D_METHOD("get_pure_barcode"), &StarlingQRScanner::get_pure_barcode);
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "pure_barcode"), "set_pure_barcode", "get_pure_barcode");
 
-    ClassDB::bind_method(D_METHOD("scan_image", "image", "region"), &ZXingScanner::scan_image, DEFVAL(Rect2i()));
-    ClassDB::bind_method(D_METHOD("scan_buffer", "buffer", "width", "height", "format", "region"), &ZXingScanner::scan_buffer, DEFVAL(Rect2i()));
+    ClassDB::bind_method(D_METHOD("scan_image", "image", "region"), &StarlingQRScanner::scan_image, DEFVAL(Rect2i()));
+    ClassDB::bind_method(D_METHOD("scan_buffer", "buffer", "width", "height", "format", "region"), &StarlingQRScanner::scan_buffer, DEFVAL(Rect2i()));
 }
 
-void ZXingScanner::set_format_filter(const String &p_formats) { format_filter = p_formats; }
-String ZXingScanner::get_format_filter() const { return format_filter; }
+void StarlingQRScanner::set_format_filter(const String &p_formats) { format_filter = p_formats; }
+String StarlingQRScanner::get_format_filter() const { return format_filter; }
 
-void ZXingScanner::set_try_harder(bool p_enabled) { try_harder = p_enabled; }
-bool ZXingScanner::get_try_harder() const { return try_harder; }
+void StarlingQRScanner::set_try_harder(bool p_enabled) { try_harder = p_enabled; }
+bool StarlingQRScanner::get_try_harder() const { return try_harder; }
 
-void ZXingScanner::set_try_rotate(bool p_enabled) { try_rotate = p_enabled; }
-bool ZXingScanner::get_try_rotate() const { return try_rotate; }
+void StarlingQRScanner::set_try_rotate(bool p_enabled) { try_rotate = p_enabled; }
+bool StarlingQRScanner::get_try_rotate() const { return try_rotate; }
 
-void ZXingScanner::set_try_invert(bool p_enabled) { try_invert = p_enabled; }
-bool ZXingScanner::get_try_invert() const { return try_invert; }
+void StarlingQRScanner::set_try_invert(bool p_enabled) { try_invert = p_enabled; }
+bool StarlingQRScanner::get_try_invert() const { return try_invert; }
 
-void ZXingScanner::set_pure_barcode(bool p_enabled) { pure_barcode = p_enabled; }
-bool ZXingScanner::get_pure_barcode() const { return pure_barcode; }
+void StarlingQRScanner::set_pure_barcode(bool p_enabled) { pure_barcode = p_enabled; }
+bool StarlingQRScanner::get_pure_barcode() const { return pure_barcode; }
 
 static ZXing::ImageFormat to_zxing_format(Image::Format p_format, int &r_channels) {
     switch (p_format) {
@@ -87,7 +87,7 @@ static bool resolve_roi(const uint8_t *p_base, int p_width, int p_height, int p_
     return true;
 }
 
-PackedByteArray ZXingScanner::_decode_bytes(const uint8_t *p_data, int p_width, int p_height, int p_row_stride, int p_pix_stride, int p_zxing_fmt) const {
+PackedByteArray StarlingQRScanner::_decode_bytes(const uint8_t *p_data, int p_width, int p_height, int p_row_stride, int p_pix_stride, int p_zxing_fmt) const {
     PackedByteArray result;
     auto zxing_fmt = static_cast<ZXing::ImageFormat>(p_zxing_fmt);
     if (!p_data || p_width <= 0 || p_height <= 0 || zxing_fmt == ZXing::ImageFormat::None) {
@@ -121,7 +121,7 @@ PackedByteArray ZXingScanner::_decode_bytes(const uint8_t *p_data, int p_width, 
     return result;
 }
 
-PackedByteArray ZXingScanner::scan_image(const Ref<Image> &p_image, const Rect2i &p_region) const {
+PackedByteArray StarlingQRScanner::scan_image(const Ref<Image> &p_image, const Rect2i &p_region) const {
     if (p_image.is_null()) {
         return PackedByteArray();
     }
@@ -151,7 +151,7 @@ PackedByteArray ZXingScanner::scan_image(const Ref<Image> &p_image, const Rect2i
     return _decode_bytes(roi_ptr, roi_w, roi_h, row_stride, channels, static_cast<int>(zxing_fmt));
 }
 
-PackedByteArray ZXingScanner::scan_buffer(const PackedByteArray &p_buffer, int p_width, int p_height, Image::Format p_format, const Rect2i &p_region) const {
+PackedByteArray StarlingQRScanner::scan_buffer(const PackedByteArray &p_buffer, int p_width, int p_height, Image::Format p_format, const Rect2i &p_region) const {
     if (p_buffer.is_empty() || p_width <= 0 || p_height <= 0) {
         return PackedByteArray();
     }

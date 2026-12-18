@@ -7,8 +7,8 @@
 #include <godot_cpp/variant/rect2i.hpp>
 
 namespace godot {
-    class ZXingScanner : public RefCounted {
-        GDCLASS(ZXingScanner, RefCounted)
+    class StarlingQRScanner : public RefCounted {
+        GDCLASS(StarlingQRScanner, RefCounted)
 
         private:
             String format_filter = "QRCode";
@@ -23,8 +23,8 @@ namespace godot {
             static void _bind_methods();
         
         public:
-            ZXingScanner() = default;
-            ~ZXingScanner() override = default;
+            StarlingQRScanner() = default;
+            ~StarlingQRScanner() override = default;
             
             void set_format_filter(const String &p_formats);
             String get_format_filter() const;
