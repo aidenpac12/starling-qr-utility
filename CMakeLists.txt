@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(starling-qr-decoder LANGUAGES CXX)
+project(starling-qr-utility LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -75,15 +75,15 @@ elseif(UNIX)
     endif()
 endif()
 
-set(BIN_DIR "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin")
+set(BIN_DIR "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin")
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
     PREFIX "lib"
     OUTPUT_NAME "${PROJECT_NAME}.${PLATFORM_TAG}.$<LOWER_CASE:$<CONFIG>>${ARCH_TAG}"
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
-    LIBRARY_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
-    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
-    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
-    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin"
+    LIBRARY_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin"
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-utility/bin"
 )
