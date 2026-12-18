@@ -1,4 +1,8 @@
-# Starling QR Decoder
-a component of the Starling scouting app
+# Starling QR Utility
+a component of Starling; ZXing-C++ wrapper as a GDExtension, used for encoding (TODO) and decoding QR codes in the Starling programs
 
-TODO: readme
+## AI disclosure
+TODO: AI disclosure
+
+## Credits
+TODO: Credits
